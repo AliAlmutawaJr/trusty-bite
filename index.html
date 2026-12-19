@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trusty Bites · لقمة تثق فيها</title>
+  <meta name="description" content="Find, rate and share the best healthy bites from your favourite restaurants." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="logo" data-home>
+      <span class="logo-mark">TB</span>
+      <span class="logo-text">Trusty<b>Bites</b></span>
+    </a>
+    <nav class="topnav">
+      <a href="#best">Best Bites</a>
+      <a href="#menu">Menu</a>
+      <a href="#community">Bites Wall</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO + SEARCH -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="sticker">🔥 real bites, real people</span>
+        <h1>Eat smart.<br><span class="hl">Bite happy.</span></h1>
+        <p class="ar">لقمتك الصحّية من مطاعمك المفضّلة — شوف البروتين، قيّم، وشاركنا المذاق</p>
+      </div>
+
+      <div class="search-card">
+        <div class="search-tabs" role="tablist">
+          <button class="tab active" data-scope="all">All <span>الكل</span></button>
+          <button class="tab" data-scope="restaurant">Restaurant <span>المطعم</span></button>
+          <button class="tab" data-scope="person">Person <span>الشخص</span></button>
+          <button class="tab" data-scope="dish">Dish <span>الطبق</span></button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Search restaurant, person or dish…  ابحث هنا" autocomplete="off" />
+          <button id="clearSearch" class="clear" aria-label="Clear">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH RESULTS -->
+    <section id="results" class="section hidden">
+      <div class="section-head">
+        <h2 id="resultsTitle">Results</h2>
+      </div>
+      <div id="peopleResults" class="people-grid"></div>
+      <div id="dishResults" class="grid"></div>
+      <p id="noResults" class="empty hidden">No bites found 😢 · ما لقينا شي، جرّب كلمة ثانية</p>
+    </section>
+
+    <div id="homeSections">
+      <!-- BEST BITES -->
+      <section id="best" class="section">
+        <div class="section-head">
+          <h2>Best Bites <span class="ar-sub">أفضل لقمة</span></h2>
+          <p id="bestHint" class="muted"></p>
+        </div>
+        <div id="bestRow" class="scroller"></div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu" class="section">
+        <div class="section-head">
+          <h2>The Menu <span class="ar-sub">المنيو</span></h2>
+          <div class="sort">
+            <label for="sortSel">Sort</label>
+            <select id="sortSel">
+              <option value="default">Featured</option>
+              <option value="rating">Top rated ⭐</option>
+              <option value="protein">Most protein 💪</option>
+              <option value="kcal">Lowest kcal 🔥</option>
+            </select>
+          </div>
+        </div>
+        <div id="restoChips" class="chips"></div>
+        <div id="menuGrid" class="grid"></div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="community" class="section">
+        <div class="section-head">
+          <h2>Bites Wall <span class="ar-sub">آخر المذاقات</span></h2>
+        </div>
+        <div id="wall" class="wall"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><b>Trusty Bites</b> · made with 🧡 for hungry people</p>
+    <p class="muted small">Nutrition values are approximate. القيم الغذائية تقريبية.</p>
+  </footer>
+
+  <!-- DISH MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-x" data-close aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
