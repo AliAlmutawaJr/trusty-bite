@@ -1,4 +1,4 @@
-/* Trusty Bites — vanilla JS app */
+/* Trusty Bites: vanilla JS app */
 (() => {
   "use strict";
 
@@ -156,7 +156,7 @@
     const list = allBites().slice(0, 12);
     $("#wall").innerHTML = list.length
       ? list.map((b) => biteHTML(b)).join("")
-      : `<p class="empty">No bites yet — be the first! 🍽️<br><span lang="ar">ولا تقييم لحد الآن، كن أول واحد يشاركنا المذاق</span></p>`;
+      : `<p class="empty">No bites yet. Be the first! 🍽️<br><span lang="ar">ولا تقييم لحد الآن، كن أول واحد يشاركنا المذاق</span></p>`;
   }
 
   /* ---------- Search ---------- */

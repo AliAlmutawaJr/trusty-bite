@@ -1,5 +1,5 @@
 /* =========================================================
-   Trusty Bites — menu data (from restaurants PDF)
+   Trusty Bites: menu data (from restaurants PDF)
    Edit freely: add restaurants, dishes, or swap image URLs.
    Missing macros are simply left out (null).
    ========================================================= */
